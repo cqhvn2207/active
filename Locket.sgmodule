@@ -1,19 +1,23 @@
-#!name=Locket Ver1 Self-host
-#!desc=Locket only; local scripts; no author endpoints or remote configuration updates
-# Adapted from itsduyah/ModuleIOS, LocketGoldVer1. Replace the repository placeholders before importing.
+#!name=Locket V4 Self-host Privacy (Video fix)
+#!desc=Local scripts, no author backend, no custom AI or external Photobooth
 
 [Rule]
-DOMAIN,locket-gold.locket-gold.workers.dev,REJECT
-DOMAIN,api-locket-gold.fabicomcam1710.workers.dev,REJECT
 DOMAIN,photobooth-compose-drab.vercel.app,REJECT
 DOMAIN,locket-ai-filter.vercel.app,REJECT
+DOMAIN,locket-gold.locket-gold.workers.dev,REJECT
+DOMAIN,api-locket-gold.fabicomcam1710.workers.dev,REJECT
 DOMAIN,two1710.github.io,REJECT
 DOMAIN-SUFFIX,locketcamera.com,DIRECT
 DOMAIN,api.revenuecat.com,DIRECT
+DOMAIN,firebaseremoteconfig.googleapis.com,DIRECT
+DOMAIN,firebasestorage.googleapis.com,DIRECT
+DOMAIN,us-central1-locket-4252a.cloudfunctions.net,DIRECT
 
 [Script]
-locket.response = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$),requires-body=true,max-size=-1,timeout=60,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/Locket.js
-locket.request = type=http-request,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),timeout=60,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/Locket2.js
+locket-v4-response = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers\/[^/?]+)(\?.*)?$,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket.js,requires-body=true,max-size=-1,timeout=15
+locket-v4-request = type=http-request,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers)(\/|\?|$),script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket2.js,timeout=15
+locket-v4-config-fetch = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$),script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket_Unlocked.js,timeout=15
+locket-v4-config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket_Unlocked.js,requires-body=true,max-size=-1,timeout=15
 
 [MITM]
-hostname = %APPEND%, api.revenuecat.com
+hostname = %APPEND% api.revenuecat.com, firebaseremoteconfig.googleapis.com
