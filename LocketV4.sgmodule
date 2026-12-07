@@ -1,4 +1,4 @@
-#!name=Locket V4 Self-host Privacy
+#!name=Locket V4 Self-host Privacy (Video fix)
 #!desc=Local scripts, no author backend, no custom AI or external Photobooth
 
 [Rule]
@@ -16,6 +16,7 @@ DOMAIN,us-central1-locket-4252a.cloudfunctions.net,DIRECT
 [Script]
 locket-v4-response = type=http-response,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers\/[^/?]+)(\?.*)?$,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket.js,requires-body=true,max-size=-1,timeout=15
 locket-v4-request = type=http-request,pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers)(\/|\?|$),script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket2.js,timeout=15
+locket-v4-config-fetch = type=http-request,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$),script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket_Unlocked.js,timeout=15
 locket-v4-config = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket_Unlocked.js,requires-body=true,max-size=-1,timeout=15
 
 [MITM]
