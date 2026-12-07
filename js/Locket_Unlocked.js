@@ -2,6 +2,14 @@
 (function () {
   try {
     if (!/^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\//.test(String($request.url || ''))) return $done({});
+    // Request phase: remove only the conditional cache header, on the official fetch endpoint.
+    if (typeof $response === 'undefined' || !$response) {
+      if (!String($request.url || '').split('?')[0].endsWith('/namespaces/firebase:fetch')) return $done({});
+      var headers = Object.assign({}, $request.headers || {});
+      var changed = false;
+      Object.keys(headers).forEach(function (key) { if (key.toLowerCase() === 'if-none-match') { delete headers[key]; changed = true; } });
+      return $done(changed ? {headers:headers} : {});
+    }
     var data = JSON.parse($response.body);
     if (!data || !data.entries || typeof data.entries !== 'object' || Array.isArray(data.entries) || data.state !== 'UPDATE') return $done({});
     var e = data.entries;
@@ -13,7 +21,7 @@
     var camera = 'camera_controls camera_controls_redesign camera_mode camera_mode_button camera_mode_picker camera_mode_selector camera_modes camera_presets camera_ultra_wide camera_viewfinder_controls camera_zoom countdown_timer timer self_timer grid_capture photobooth photo_booth photobooth_mode photobooth_camera photo_reply reply_moment_photo moment_photo_reply overlay_navigator overlay_picker';
     gates('feature_gates', core + ' ' + camera);
     gates('feature_gates_override', camera);
-    enable('camera_roll_preview_enabled camera_roll_video_enabled camera_roll_video_upload_enabled longer_camera_roll_videos_enabled video_sound_enabled microphone_enabled camera_microphone_enabled zoom_enabled camera_timer_enabled self_timer_enabled countdown_timer_enabled photobooth_enabled photo_booth_enabled photobooth_camera_enabled grid_capture_enabled multishot_enabled reply_moment_photo_enabled photo_reply_enabled moment_photo_reply_enabled history_camera_reply_enabled camera_mode_button_enabled camera_mode_picker_enabled camera_mode_selector_enabled camera_modes_enabled camera_presets_enabled camera_ultra_wide_enabled camera_viewfinder_controls_enabled camera_volume_button_enabled camera_zoom_controls_enabled camera_zoom_enabled viewfinder_redesign_enabled zoom_controls_enabled layout_picker_enabled');
+    enable('camera_roll_preview_enabled camera_roll_video_enabled camera_roll_video_upload_enabled internal_camera_roll_video_upload_enabled longer_camera_roll_videos_enabled video_sound_enabled microphone_enabled camera_microphone_enabled audio_session_deactivation_enabled zoom_enabled camera_timer_enabled self_timer_enabled countdown_timer_enabled photobooth_enabled photo_booth_enabled photobooth_camera_enabled grid_capture_enabled multishot_enabled reply_moment_photo_enabled photo_reply_enabled moment_photo_reply_enabled history_camera_reply_enabled camera_mode_button_enabled camera_mode_picker_enabled camera_mode_selector_enabled camera_modes_enabled camera_presets_enabled camera_ultra_wide_enabled camera_viewfinder_controls_enabled camera_volume_button_enabled camera_zoom_controls_enabled camera_zoom_enabled viewfinder_redesign_enabled zoom_controls_enabled layout_picker_enabled');
     enable('moment_views_enabled moment_views_v2 groups_enabled conversation_drafts_enabled calendar_rewind_enabled time_travel_rewind_v2_enabled rollcall_enabled rollcall_profile_button rollcall_profile_memories_enabled close_friends_enabled hide_friends_enabled custom_profile_pics profile_menu_v2_enabled profile_badge_visible lunar_new_year_app_icon_enabled widget_badge_enabled captions_enabled music_caption_enabled link_caption_enabled poll_caption_enabled review_caption_enabled weather_caption_enabled overlay_navigator_enabled overlay_picker_enabled');
     e.max_friends_count = '999999999';
     e.soft_friend_limit_threshold_count = '999999999';
@@ -23,8 +31,8 @@
     e.sentry_sample_rate = '0';
     e.sentry_network_tracing = 'false';
     e.sentry_performance_tracking = 'false';
-    merge('camera', {gold_max_duration:60, goldMaxDuration:60, max_duration:60, maxDuration:60, ultra_wide:true, ultraWide:true, telephoto:true, volume_button:true, flash_button:true, timer:true, self_timer:true, countdown_timer:true});
-    merge('camera_roll', {gold_max_duration:30, goldMaxDuration:30, max_duration:30, maxDuration:30, video_max_duration:30, videoMaxDuration:30, trim_max_duration:30});
+    merge('camera', {gold_max_duration:30, goldMaxDuration:30, max_duration:30, maxDuration:30, quality_mbps:0.6, qualityMbps:0.6, ultra_wide:true, ultraWide:true, telephoto:true, volume_button:true, flash_button:true, timer:true, self_timer:true, countdown_timer:true});
+    merge('camera_roll', {gold_max_duration:30, goldMaxDuration:30, max_duration:30, maxDuration:30, video_max_duration:30, videoMaxDuration:30, trim_max_duration:30, trimMaxDuration:30, camera_roll_max_duration:30, quality_mbps:0.6, qualityMbps:0.6});
     merge('live_photos', {capture:true, video:true, viewing:true, catch_up:true});
     merge('streak_config', {minimum_recovery_count:0, minimum_display_count:0});
     e.camera_countdown_options = JSON.stringify([3,5,10]);
