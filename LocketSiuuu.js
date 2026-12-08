@@ -137,6 +137,19 @@
               suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
             }
           });
+          // Additional text-only Portugal caption; no icon or external asset.
+          items.push({
+            overlay_id: 'caption:selfhost_siu_portugal_text',
+            source: 'remote',
+            caption: {
+              type: 'static_content',
+              text: 'SIUUUUU',
+              max_lines: 1,
+              text_color: '#FFFFFF',
+              background: { colors: ['#B3142E', '#146B45'] },
+              suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
+            }
+          });
           overlays = overlays.filter(function (g) { return !g || g.section !== 'Self-host captions'; });
           overlays.push({section:'Self-host captions',items:items});
           e.overlay_items = JSON.stringify(overlays);
