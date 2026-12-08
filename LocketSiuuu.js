@@ -169,26 +169,6 @@
               suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
             }
           });
-          items.push({
-          overlay_id: 'caption:selfhost_portugal_jsdelivr_test',
-          source: 'remote',
-          caption: {
-            type: 'static_content',
-            text: 'SIUUUUUU! TEST',
-            max_lines: 1,
-            text_color: '#FFFFFF',
-            background: {
-              colors: ['#146B45', '#B3142E']
-            },
-            icon: {
-              type: 'image',
-              source: 'url',
-              data: 'https://cdn.jsdelivr.net/gh/cqhvn2207/active@main/Locket_Caption_Sync/cr7-siu.png'
-            },
-            suggested_reactions: ['🐐', '⚽', '🇵🇹', '🔥']
-          }
-        });
-          
           // Independent rendering tests; each uses its own ID and no user data.
           function siuVariant(id, colors, icon, extra) {
             var caption = {
@@ -212,6 +192,11 @@
           siuVariant('fire', ['#A10D22', '#FF702A'], {type: 'emoji', data: '🔥'});
           siuVariant('snow', ['#183A70', '#407AB5'], {type: 'sf_symbol', data: 'snowflake', color: '#FFFFFF'}, {effect: 'snow'});
           siuVariant('portugal_flag', ['#146B45', '#B3142E'], {type: 'emoji', data: '🇵🇹'});
+          // jsDelivr test: identical CR7 icon, with a distinct caption title.
+          siuVariant('portugal_jsdelivr_test', ['#B3142E', '#146B45'], {
+            type: 'image', source: 'url',
+            data: 'https://cdn.jsdelivr.net/gh/cqhvn2207/active@main/Locket_Caption_Sync/cr7-siu.png'
+          }, {text: 'TEST SIUUUUUU!'});
           overlays = overlays.filter(function (g) { return !g || g.section !== 'Self-host captions'; });
           overlays.push({section:'Self-host captions',items:items});
           e.overlay_items = JSON.stringify(overlays);
