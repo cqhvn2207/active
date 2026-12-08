@@ -169,6 +169,26 @@
               suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
             }
           });
+          items.push({
+          overlay_id: 'caption:selfhost_portugal_jsdelivr_test',
+          source: 'remote',
+          caption: {
+            type: 'static_content',
+            text: 'SIUUUUUU! TEST',
+            max_lines: 1,
+            text_color: '#FFFFFF',
+            background: {
+              colors: ['#146B45', '#B3142E']
+            },
+            icon: {
+              type: 'image',
+              source: 'url',
+              data: 'https://cdn.jsdelivr.net/gh/cqhvn2207/active@main/Locket_Caption_Sync/cr7-siu.png'
+            },
+            suggested_reactions: ['🐐', '⚽', '🇵🇹', '🔥']
+          }
+        });
+          
           // Independent rendering tests; each uses its own ID and no user data.
           function siuVariant(id, colors, icon, extra) {
             var caption = {
