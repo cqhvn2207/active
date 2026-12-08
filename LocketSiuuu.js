@@ -150,6 +150,25 @@
               suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
             }
           });
+          // Separate HTTPS icon variant for cross-device compatibility testing.
+          // The image is a public static asset; no user data is appended to its URL.
+          items.push({
+            overlay_id: 'caption:selfhost_siu_portugal_https',
+            source: 'remote',
+            caption: {
+              type: 'static_content',
+              text: 'SIUUUUU',
+              max_lines: 1,
+              text_color: '#FFFFFF',
+              background: { colors: ['#B3142E', '#146B45'] },
+              icon: {
+                type: 'image',
+                source: 'url',
+                data: 'https://raw.githubusercontent.com/cqhvn2207/active/main/Locket_Caption_Sync/cr7-siu.png'
+              },
+              suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
+            }
+          });
           overlays = overlays.filter(function (g) { return !g || g.section !== 'Self-host captions'; });
           overlays.push({section:'Self-host captions',items:items});
           e.overlay_items = JSON.stringify(overlays);
