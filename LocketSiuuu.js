@@ -116,7 +116,7 @@
         // Preserve the official overlay list; only append our own text-only group.
         var overlays = read('overlay_items', []);
         if (Array.isArray(overlays)) {
-          var lines = [['today','Một ngày đáng nhớ','🌿'],['smile','Cười lên nhé','😊'],['coffee','Một chút cà phê','☕'],['night','Chúc ngủ ngon','🌙'],['happy','Hôm nay thật vui','✨']];
+          var lines = [['today','SIUUUUUU!','🌿'],['smile','SIUUUUUU!','😊'],['coffee','SIUUUUUU!','☕'],['night','SIUUUUUU!','🌙'],['happy','SIUUUUUU!','✨']];
           var items = lines.map(function (p) { return {overlay_id:'caption:selfhost_'+p[0],source:'remote',caption:{type:'static_content',text:p[1],max_lines:1,text_color:'#FFFFFF',background:{colors:['#435C7A','#7089A5']},icon:{type:'emoji',data:p[2]}}}; });
           // Insert inside if (Array.isArray(overlays)), after var items = lines.map(...);
           // Experimental: the Locket client may reject data: URLs. No external image host.
@@ -143,7 +143,7 @@
             source: 'remote',
             caption: {
               type: 'static_content',
-              text: 'SIUUUUU',
+              text: 'SIUUUUUU!',
               max_lines: 1,
               text_color: '#FFFFFF',
               background: { colors: ['#B3142E', '#146B45'] },
@@ -157,7 +157,7 @@
             source: 'remote',
             caption: {
               type: 'static_content',
-              text: 'SIUUUUU',
+              text: 'SIUUUUUU!',
               max_lines: 1,
               text_color: '#FFFFFF',
               background: { colors: ['#B3142E', '#146B45'] },
@@ -169,6 +169,29 @@
               suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
             }
           });
+          // Independent rendering tests; each uses its own ID and no user data.
+          function siuVariant(id, colors, icon, extra) {
+            var caption = {
+              type: 'static_content', text: 'SIUUUUUU!', max_lines: 1,
+              text_color: '#FFFFFF', background: {colors: colors},
+              suggested_reactions: ['🐐', '⚽', '🏆', '🔥']
+            };
+            if (icon) caption.icon = icon;
+            if (extra) Object.keys(extra).forEach(function (k) { caption[k] = extra[k]; });
+            items.push({overlay_id: 'caption:selfhost_siu_' + id, source: 'remote', caption: caption});
+          }
+          // Controlled test: same gradient and text as CR7 HTTPS, different image host.
+          siuVariant('locket_image_test', ['#B3142E', '#146B45'], {
+            type: 'image', source: 'url',
+            data: 'https://storage.googleapis.com/locket-public/journal_calendar_assets/holiday_indicators/halloween_indicator%403x.png'
+          });
+          // Creative variants; no external assets.
+          siuVariant('goat', ['#141414', '#80601A'], {type: 'emoji', data: '🐐'});
+          siuVariant('champion', ['#F6C344', '#A85D08'], {type: 'emoji', data: '🏆'}, {text_color: '#201500'});
+          siuVariant('football_symbol', ['#124E32', '#219653'], {type: 'sf_symbol', data: 'soccerball', color: '#FFFFFF'});
+          siuVariant('fire', ['#A10D22', '#FF702A'], {type: 'emoji', data: '🔥'});
+          siuVariant('snow', ['#183A70', '#407AB5'], {type: 'sf_symbol', data: 'snowflake', color: '#FFFFFF'}, {effect: 'snow'});
+          siuVariant('portugal_flag', ['#146B45', '#B3142E'], {type: 'emoji', data: '🇵🇹'});
           overlays = overlays.filter(function (g) { return !g || g.section !== 'Self-host captions'; });
           overlays.push({section:'Self-host captions',items:items});
           e.overlay_items = JSON.stringify(overlays);
