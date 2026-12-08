@@ -1,0 +1,8 @@
+#!name=Locket SIUUU - Native Caption Test
+#!desc=Response-only caption test; no author backend
+
+[Script]
+locket-siu-caption-native = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateCaption(?:\?.*)?$,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/LocketCaptionSync.js,requires-body=true,max-size=262144,timeout=15
+
+[MITM]
+hostname = %APPEND% api.locketcamera.com
