@@ -2,14 +2,14 @@
 #!desc=Locket Gold by cqhvn
 
 [Script]
-revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/itsduyah/ModuleIOS/refs/heads/main/LocketGoldVer4/js/Locket.js, requires-body=true, max-size=-1, timeout=60
-deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/itsduyah/ModuleIOS/refs/heads/main/LocketGoldVer4/js/del_header.js, timeout=60
-locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/itsduyah/ModuleIOS/refs/heads/main/LocketGoldVer4/js/Locket_Unlocked.js, requires-body=true, max-size=-1, timeout=60
-locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/itsduyah/ModuleIOS/refs/heads/main/LocketGoldVer4/js/Locket_rc_us.js, timeout=10
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/js/Locket.js, requires-body=true, max-size=-1, timeout=60
+deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/js/del_header.js, timeout=60
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/js/Locket_Unlocked.js, requires-body=true, max-size=-1, timeout=60
+locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/js/Locket_rc_us.js, timeout=10
 cap_own_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateCaption,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket_Caption.js
 cap_own_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateCaption,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/Locket_Caption.js
-cf_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/itsduyah/ModuleIOS/refs/heads/main/LocketGoldVer4/js/Locket_CreateFilter.js
-cf_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/itsduyah/ModuleIOS/refs/heads/main/LocketGoldVer4/js/Locket_CreateFilter.js
+cf_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/js/Locket_CreateFilter.js
+cf_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/cqhvn2207/active/main/js/js/Locket_CreateFilter.js
 
 [URL Rewrite]
 ^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://raw.githubusercontent.com/cqhvn2207/active/main/images/$1 302
